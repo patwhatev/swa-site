@@ -1,26 +1,34 @@
 # Saint With Acne
 
-Source for [saintwithacne.com](https://www.saintwithacne.com): an archive of SWA garments and recordings.
+Source for [saintwithacne.com](https://www.saintwithacne.com): recordings and garments.
 
 The site is a coded front end. Squarespace stays behind it for product management and checkout.
 
 ## How it works
 
-- **Garments:** products are managed in Squarespace. Before each build, a sync script pulls the catalogue from `https://saintwithacne.squarespace.com/garments?format=json`. That is the built-in Squarespace address, which keeps working after the domain points here. Photos are served from Squarespace's image CDN.
-- **Era:** comes from product tags in Squarespace, such as `era 1 - 2025`.
+- **Garments:** products are managed in Squarespace. Before each build, `npm run sync` pulls the catalogue from `https://saintwithacne.squarespace.com/garments?format=json`. That is the built-in Squarespace address, which keeps working after the domain points here. Photos are served from Squarespace's image CDN.
+- **Era:** comes from product tags in Squarespace, such as `era 1 - 2025`. The index groups garments by era.
 - **Recordings:** albums come from Bandcamp. Each album lists its physical formats (cassette, LP) and has Bandcamp's slim embedded player.
-- **Checkout:** the cart lives on this site. At checkout, the visitor is handed off to Squarespace's own checkout, which handles payment, shipping and tax.
-- **Sync:** the sync script runs on every build and once a day via GitHub Actions, and can also be started manually.
+- **Entry image:** the first image on a Squarespace page with the URL slug `entry`. Without that page, `src/data/entry.json` is used (image, optional caption, and where clicking it goes).
+- **Checkout:** chosen pieces are kept on this site. Handing them to Squarespace's checkout is not connected yet.
+- **Sync:** runs before every build and keeps the last good data if Squarespace or Bandcamp can't be reached.
 
 ## Design
 
-The site is an academic, stripped-down archive.
+A Swiss collection viewer: one object at a time on a white wall, never two photos side by side.
 
-- **Phone:** one garment fills the screen. Tapping turns the page through each photo, then on to the next piece. A corner triangle opens the piece's details.
-- **Desktop:** a catalogue layout, with the index, the photo and the object label side by side.
+- **View** shows only the object. **Study** shows the record around it: identity on the left, the physical object (or the tracklist and player) on the right. Clicking the object in Study zooms in.
+- **Gestures:** click either side, Prev / Next, arrow keys, trackpad swipe, touch drag. Next stays within Recordings or Garments. `?` lists everything.
+- **Phone:** scroll up and down between pieces, swipe left and right through a piece's photos. The corner triangle opens the details.
+- **Type:** Inter Tight. Names and titles in heavy capitals, details in sentence case, 11px.
 
-Mockup: https://claude.ai/artifact/NcHwN6Va5kWtbJmn2zmDcR
+## Develop
 
-## Status
+```
+npm install
+npm run dev        # local site
+npm run sync       # refresh garments, albums and the entry image
+npm run build      # sync, then build into build/
+```
 
-Setting up. The stack follows [life-capsule](https://github.com/patwhatev) (Vite + React).
+Hosting: Vercel (`vercel.json` serves `index.html` for every path so links like `/garments/mlvf-tee` work).

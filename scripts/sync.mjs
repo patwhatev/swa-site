@@ -3,12 +3,17 @@
 //   npm run sync               garments (Squarespace) + albums (Bandcamp)
 //   npm run sync:garments      garments only
 //   npm run sync:albums        albums only
+//   npm run sync:entry         entry image only
 //
 // Garments come from Squarespace's built-in address, not saintwithacne.com, so the sync keeps
 // working once the domain points at this site. Manage products in Squarespace as usual:
 //   - era: add a tag like "era 1 - 2025"
 //   - description: product description; lines with a colon (pit-to-pit: 22") become measurements
 //   - photos: the product's images, in order
+//
+// Entry image: make a page in Squarespace with the URL slug "entry" (it can stay hidden from
+// navigation) and put one image on it. Its first image becomes the front page. If the page doesn't
+// exist, src/data/entry.json is used as it is; edit that file to set the image, caption or link.
 //
 // Albums: add { "id": <bandcamp album id>, "formats": ["Cassette"] } to src/data/albums.json and
 // run the sync. The id is the number in any Bandcamp embed code (album=123...). Formats are
@@ -21,10 +26,11 @@ const SQSP = "https://saintwithacne.squarespace.com";
 const COLLECTION = "/garments";
 const GARMENTS = "src/data/garments.json";
 const ALBUMS = "src/data/albums.json";
+const ENTRY = "src/data/entry.json";
 const UA = { "User-Agent": "Mozilla/5.0 (swa-site sync)" };
 
 const args = process.argv.slice(2);
-const only = args.find(a => a === "--garments" || a === "--albums");
+const only = args.find(a => ["--garments", "--albums", "--entry"].includes(a));
 
 const decode = s =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&rsquo;/g, "’").replace(/&nbsp;/g, " ")
@@ -146,11 +152,32 @@ async function syncAlbums() {
   console.log(`albums: ${out.length} -> ${ALBUMS}`);
 }
 
-try {
-  if (only !== "--albums") await syncGarments();
-  if (only !== "--garments") await syncAlbums();
-} catch (e) {
-  // a failed sync must not break a build: keep the last good data
-  console.error(`sync failed: ${e.message}`);
-  console.error("keeping the data already in src/data/");
+async function syncEntry() {
+  const res = await fetch(`${SQSP}/entry?format=json`, { headers: UA });
+  if (res.status === 404) return console.log("entry: no Squarespace page, using src/data/entry.json");
+  if (!res.ok) throw new Error(`entry: HTTP ${res.status}`);
+  const d = await res.json();
+  // a gallery page lists items; a regular page carries its blocks as HTML
+  const img =
+    d.items?.find(x => x.assetUrl)?.assetUrl ||
+    (d.mainContent || "").match(/https:\/\/images\.squarespace-cdn\.com\/[^"'\s?]+/)?.[0];
+  if (!img) return console.log("entry: page has no image, using src/data/entry.json");
+  const current = existsSync(ENTRY) ? JSON.parse(readFileSync(ENTRY, "utf8")) : {};
+  writeFileSync(ENTRY, JSON.stringify({ ...current, image: img }, null, 2) + "\n");
+  console.log(`entry: ${img}`);
+}
+
+const run = async (name, fn) => {
+  try {
+    await fn();
+  } catch (e) {
+    // a failed sync must not break a build: keep the last good data
+    console.error(`${name} sync failed: ${e.message} (keeping the data already in src/data/)`);
+  }
+};
+
+{
+  if (!only || only === "--garments") await run("garments", syncGarments);
+  if (!only || only === "--albums") await run("albums", syncAlbums);
+  if (!only || only === "--entry") await run("entry", syncEntry);
 }

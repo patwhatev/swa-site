@@ -8,6 +8,7 @@
     "sync": "node scripts/sync.mjs",
     "sync:garments": "node scripts/sync.mjs --garments",
     "sync:albums": "node scripts/sync.mjs --albums",
+    "sync:entry": "node scripts/sync.mjs --entry",
     "prebuild": "npm run sync",
     "build": "vite build",
     "preview": "vite preview"
