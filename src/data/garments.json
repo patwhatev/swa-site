@@ -1,0 +1,774 @@
+{
+  "source": "https://saintwithacne.squarespace.com/garments",
+  "syncedAt": "2026-12-06T21:10:17.934Z",
+  "garments": [
+    {
+      "id": "6b087521ca84fe02d8678eb3",
+      "slug": "hated-chinee-tee",
+      "title": "Hated Chinee Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/13f779fb-131c-4561-b87c-678e429bdc71/R0008022.jpg",
+          "w": 3111,
+          "h": 4667
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/3168b5cc-c14d-49b8-b172-125cccc10e75/R0008021.jpg",
+          "w": 3311,
+          "h": 4967
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "349a564f-9b8d-438c-946b-5a160a8963b5",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp"
+    },
+    {
+      "id": "68cc628a6c166b64f79a7a37",
+      "slug": "travis-tall-tee",
+      "title": "Travis Tall Tee",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "90s HEAVYWEIGHT COTTON",
+        "MODERATE DISTRESSING THROUGHOUT"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "25\" (63.5 cm)"
+        },
+        {
+          "label": "length",
+          "value": "30\" (76.2 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "8.25\" (20.96 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/7d7da760-8eb2-40c9-9508-15a2e4e43f1f/R0006426.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/70ce3fc3-f077-44cd-9a6a-288800baf044/R0006427.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "187.00",
+      "stock": 1,
+      "variantId": "b3010765-a71f-48fc-a70c-1cf1a623ba3e",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-tacfh"
+    },
+    {
+      "id": "6766fc17db8d79177077fb40",
+      "slug": "anhedonia-tee",
+      "title": "Anhedonia Tee",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "2000s vintage",
+        "Heavy distressing",
+        "Raw hem",
+        "Worn paper thin",
+        "Moderate discoloration"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "22”"
+        },
+        {
+          "label": "length",
+          "value": "12”"
+        },
+        {
+          "label": "sleeve",
+          "value": "7”"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/0cfb5abf-209b-4f67-831a-ed04f3debcf9/R0006379.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/dd756c42-c77a-4576-88c1-d063b80a9ccd/R0006381.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "120.00",
+      "stock": 1,
+      "variantId": "e749e577-e89d-4748-9713-b15bc49a4a89",
+      "productPath": "/garments/p/anhedonia-tee"
+    },
+    {
+      "id": "6766fae28d58c50ca0464984",
+      "slug": "gary-gilmore-memorial-society-tee-white",
+      "title": "Gary Gilmore Memorial Society Tee - White",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "Boxy fit.",
+        "Modern lightweight cotton double enzyme-washed",
+        "Distressing and details from stumbling around Kyoto"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "22"
+        },
+        {
+          "label": "length",
+          "value": "22.5"
+        },
+        {
+          "label": "sleeve",
+          "value": "7.5"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/b7fcfd23-c518-4269-8aa1-4f326f4f61ae/R0006401.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/06850d71-5d8c-462d-af60-efcaf3b64741/R0006402.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "120.00",
+      "stock": 1,
+      "variantId": "4442df4c-591e-48d0-b707-75193d6abf7d",
+      "productPath": "/garments/p/gary-gilmore-memorial-society-tee-white"
+    },
+    {
+      "id": "68cc6560a2e12e6788f1f74c",
+      "slug": "psychik-alms-repaired-tee",
+      "title": "Psychik Alms Repaired Tee",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "HEAVILY DISTRESSED",
+        "PAPER-THIN VINTAGE COTTON",
+        "BRASS PIN APPLIQUÉ + REPAIRED BACK SLIT"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "19.5\" (49.53 cm)"
+        },
+        {
+          "label": "length",
+          "value": "23\" (58.42 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "5.5\" (13.97 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/565b174e-9495-4366-b742-f3cdde1cb9f0/R0006423.jpg",
+          "w": 2129,
+          "h": 3194
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/a0442e32-28dd-4f17-bc98-4e73f048d3d2/R0006422.jpg",
+          "w": 2058,
+          "h": 3087
+        }
+      ],
+      "price": "230.00",
+      "stock": 1,
+      "variantId": "d51ce7b8-b58f-4db1-802e-eaeed9b5c4ab",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-wwgjy-x677k"
+    },
+    {
+      "id": "6b08784790505a52941e68bb",
+      "slug": "mlvf-tee",
+      "title": "MLVF Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/945c0d03-4ffa-440a-b931-3a322b723c71/R0008023.jpg",
+          "w": 3331,
+          "h": 4997
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/0f3499ed-984b-495f-bd73-5ad956e13968/R0008026.jpg",
+          "w": 3406,
+          "h": 5109
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "df99cec7-ac27-42e2-b8c0-abae363487d1",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-ltap3"
+    },
+    {
+      "id": "6b0876b50d342b1387307785",
+      "slug": "self-deliverance-tee",
+      "title": "Self Deliverance Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/c9ac7b65-1fcb-4bca-8a95-25f461afe103/R0008072.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "01ec1b04-aa4d-4a71-adae-b07c8a25a262",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-krsj8"
+    },
+    {
+      "id": "6b08778e3b3c0873bf00fea7",
+      "slug": "god-commands-tee",
+      "title": "God Commands Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/b3c782ab-a372-4b59-95e7-1e78ec57e630/R0008058.jpg",
+          "w": 3161,
+          "h": 4742
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "9b07cbac-70fc-4c33-8bc7-8f362c642fae",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-jj5n4"
+    },
+    {
+      "id": "6b08780f15471c52186a12a5",
+      "slug": "columbine-tee",
+      "title": "Columbine Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/0eb266fe-48b9-4340-9ae8-156ce1a3e16f/R0008049.jpg",
+          "w": 3249,
+          "h": 4873
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "1c4e7962-154b-4eed-8821-65bba3338076",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-3ahdk"
+    },
+    {
+      "id": "698375cb6208b50531fe3d4c",
+      "slug": "brunhoff-tee",
+      "title": "Brunhoff Tee",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "2000s COTTON",
+        "1CM HEMS"
+      ],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/9d02843c-d042-4897-8725-cc350e2eb0e4/R0006511.jpg",
+          "w": 3869,
+          "h": 5333
+        }
+      ],
+      "price": "120.00",
+      "stock": 1,
+      "variantId": "9ea8f3c2-b24a-4d0d-bf78-588d6cec6de2",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8-xwfm4-cytjg"
+    },
+    {
+      "id": "692a30b854477b464662d656",
+      "slug": "patty-winters-show-ss",
+      "title": "Patty Winters Show (SS)",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "90s HEAVYWEIGHT COTTON",
+        "FADED"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "22.5\" (57.15 cm)"
+        },
+        {
+          "label": "length",
+          "value": "27\" (68.58 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "8\" (20.32 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/d442f0fb-1f28-4350-86cc-e46b6ad90da9/R0006419.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/ef9d70e2-2657-4d10-854f-da44c088ae78/R0006416.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "120.00",
+      "stock": 0,
+      "variantId": "a0ee4969-4a11-4ffe-8b19-d930cd7eed2e",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8"
+    },
+    {
+      "id": "6b0877c6eb4b447661e45dce",
+      "slug": "educational-complex-tee",
+      "title": "Educational Complex Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/e9eba313-7158-4b49-9ca7-62386767b16b/R0008053.jpg",
+          "w": 3067,
+          "h": 4601
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/61f7ac0e-72bb-4309-9baa-c03f8871bb58/R0008054.jpg",
+          "w": 2912,
+          "h": 4368
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "19162c9f-24a5-41e9-bca9-f81a638f8789",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-bs57g"
+    },
+    {
+      "id": "6b0876522b3ce74d313eca32",
+      "slug": "fuck-jazz-tee",
+      "title": "Fuck Jazz Tee",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/51f7bf12-2f17-4127-9a05-02ea44bc1c3b/R0008074.jpg",
+          "w": 3449,
+          "h": 5174
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "e2491c88-3d0e-4770-9d1a-5324c9a074b5",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp"
+    },
+    {
+      "id": "6b087893ad1ae7371d0d6137",
+      "slug": "educational-complex-thermal",
+      "title": "Educational Complex Thermal",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/02ef9bd9-fc77-4822-b543-57f30408ccaa/R0008035.jpg",
+          "w": 3589,
+          "h": 5383
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/bf22f60d-386d-4670-a6cb-78b46d915f90/R0008036.jpg",
+          "w": 3630,
+          "h": 5445
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "76a6ff30-021d-459f-8c68-c7cd59c86c5e",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-cshhz"
+    },
+    {
+      "id": "68cc63b36fdecb6b00371ba7",
+      "slug": "great-wall-tee",
+      "title": "Great Wall Tee",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "CONTEMPORARY COTTON",
+        "DOUBLE ENZYME-WASHED",
+        "SOFT HAND FEEL"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "21\" (53.34 cm)"
+        },
+        {
+          "label": "length",
+          "value": "26\" (66.04 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "6\" (15.24 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/c11e65c7-535b-47cb-b6c6-0d277f464eff/R0006430.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/978349fc-e0e3-4897-b16c-ef9bf2d1746d/R0006431.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "120.00",
+      "stock": 1,
+      "variantId": "68e67d87-e798-4cf4-bd92-5b030498c44c",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-hylw2"
+    },
+    {
+      "id": "692a315ac568261bdb01227d",
+      "slug": "omen-ls",
+      "title": "Omen L/S",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "HEAVYWEIGHT 2000s COTTON",
+        "LIGHT DISTRESSING ON CUFF & NECKLINE"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "22.25\" (56.52 cm)"
+        },
+        {
+          "label": "length",
+          "value": "27.5\" (69.85 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "22.5\" (57.15 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/6dc19078-3230-4d8b-82e6-c60b68ed3f9d/R0006403.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/5df2db00-3a94-4208-8984-555dc4b64011/R0006404.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "120.00",
+      "stock": 1,
+      "variantId": "fdbda40e-15a4-4591-b588-6f9afaf5cf47",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8-pnnd8"
+    },
+    {
+      "id": "693076eff601e96fe723061d",
+      "slug": "abbreviate-reality-crewneck",
+      "title": "Abbreviate Reality Crewneck",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "FADED 2000s MEDIUM-WEIGHT TERRY",
+        "BOXY FIT"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "29\" (73.66 cm)"
+        },
+        {
+          "label": "length",
+          "value": "24.25\" (61.60 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "22.25\" (56.52 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/c05dd9a8-9515-4728-9eab-d706c763b848/R0006399.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/3bcd84a0-7d9e-494f-9cf1-1a28350a8d38/R0006400.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "220.00",
+      "stock": 1,
+      "variantId": "802004f7-3d70-432d-8028-4e4a58cf9bd7",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-dghyj-wpka7"
+    },
+    {
+      "id": "6b08773a3b3c0873bf00e895",
+      "slug": "educational-complex-zip-up",
+      "title": "Educational Complex Zip Up",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/0dadf54f-9c53-40f0-81b2-fafc98b3dea1/R0008063.jpg",
+          "w": 3645,
+          "h": 5467
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/092071ab-30df-47ca-abf2-240084f66598/R0008064.jpg",
+          "w": 3499,
+          "h": 5248
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "760b7504-19f8-4fa3-b2d4-5bf9e78e7e71",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-pd3ph"
+    },
+    {
+      "id": "69837a4a51e4c629c94b45aa",
+      "slug": "white-insides-hood",
+      "title": "WHITE INSIDES HOOD",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "2000s HEAVYWEIGHT COTTON"
+      ],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/32394328-ddc2-4838-a74d-894e0de31971/R0006513.jpg",
+          "w": 3871,
+          "h": 5687
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/9f47720a-49b4-4e24-9521-e3007c203f23/R0006514.jpg",
+          "w": 3705,
+          "h": 5557
+        }
+      ],
+      "price": "420.00",
+      "stock": 1,
+      "variantId": "54d08085-8290-46c1-b31d-26946855b651",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8-xwfm4-cytjg-87a6w"
+    },
+    {
+      "id": "6b0876eca039a80252eb7cc9",
+      "slug": "cop-cross-hood",
+      "title": "Cop Cross Hood",
+      "era": null,
+      "tags": [],
+      "notes": [],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/faccf77d-5525-4392-9904-148f666268ed/R0008060.jpg",
+          "w": 3471,
+          "h": 5206
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/2b61310d-e812-4566-918f-beb2db29d074/R0008062.jpg",
+          "w": 3457,
+          "h": 5185
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "9f54aa52-2318-4aae-94d3-661dd349a93b",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47-fhpzp-naapp-h96a4"
+    },
+    {
+      "id": "69837aa34d45743dc8957de2",
+      "slug": "puer-aeternus-hood",
+      "title": "PUER AETERNUS HOOD",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "2000s LIGHTWEIGHT COTTON",
+        "THINNING TOWARDS THREADBARE"
+      ],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/65883752-c71d-428b-a998-b9ab71bf3f4d/R0006515.jpg",
+          "w": 3790,
+          "h": 5101
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/4da1c445-79ba-4c76-bda0-9f510c6bd15d/R0006522-2.jpg",
+          "w": 1365,
+          "h": 2048
+        }
+      ],
+      "price": "240.00",
+      "stock": 1,
+      "variantId": "9df46b76-96fe-4e6d-ba2b-dcb082bfc820",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8-xwfm4-cytjg-87a6w-jm9rx"
+    },
+    {
+      "id": "69307ac1fc6c7757f71751f9",
+      "slug": "anti-bolshevik-army-coat",
+      "title": "Anti-Bolshevik Army Coat",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "80’S VINTAGE CANVAS",
+        "TRIANGULAR TEAR ON RIGHT SLEEVE",
+        "LIGHT DISTRESSING"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "24.5\" (62.2 cm)"
+        },
+        {
+          "label": "length",
+          "value": "31\" (78.7 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "25\" (63.5 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/1ef5ce62-22c8-4037-8632-cd35522beacc/R0006451.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/560261a0-1e02-4f61-b4fc-d7c569b83c1a/R0006452.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "308.00",
+      "stock": "unlimited",
+      "variantId": "f0714336-b5c7-4ed7-86b1-9e523258ad25",
+      "productPath": "/garments/p/control-mexican-chore-coat-8dy6z"
+    },
+    {
+      "id": "692a31a53dfcd05a5bd5bd17",
+      "slug": "mishima-trucker-jacket",
+      "title": "Mishima Trucker Jacket",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "COWHIDE LEATHER",
+        "COPPER HARDWARE",
+        "D-RING SIDE CINCHES",
+        "DISTRESSED SHOULDERS"
+      ],
+      "measurements": [
+        {
+          "label": "pit-to-pit",
+          "value": "24\" (60.96 cm)"
+        },
+        {
+          "label": "length",
+          "value": "22\" (55.88 cm)"
+        },
+        {
+          "label": "sleeve",
+          "value": "23.75\" (60.33 cm)"
+        }
+      ],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/cb8a5577-7461-4824-8cce-b2da02d44c3c/R0006448.jpg",
+          "w": 4000,
+          "h": 6000
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/0b2e6e98-104c-4f8b-b8f6-6549c2291586/R0006446.jpg",
+          "w": 4000,
+          "h": 6000
+        }
+      ],
+      "price": "1200.00",
+      "stock": 1,
+      "variantId": "00863278-7a6e-49a4-a4da-d6fab1fdcbf9",
+      "productPath": "/garments/p/anhedonia-tee-z7g3k-h6nly-6yjr8-g7s9w-xnrt8-pnnd8-eftc6"
+    },
+    {
+      "id": "69837d2d9025832cd0be00ff",
+      "slug": "swiss-institution-chore-coat",
+      "title": "SWISS INSTITUTION Chore Coat",
+      "era": null,
+      "tags": [],
+      "notes": [
+        "Heavy distressing",
+        "HAND PINNED REPAIR ON POCKET",
+        "EXTRA EFFECTS ON SLEEVE AND LATERAL HEM",
+        "MISSING ZIPPER PULL",
+        "XL"
+      ],
+      "measurements": [],
+      "photos": [
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/b6265a7b-c356-46ea-9055-fa93528f1874/R0008041.jpg",
+          "w": 3733,
+          "h": 5600
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/ecddbfc3-c763-4b8d-adb4-855c52a81890/R0008044.jpg",
+          "w": 3332,
+          "h": 4998
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/bbc762c6-7e99-4a02-b912-ffa3c19f2b61/R0006521-2.jpg",
+          "w": 1365,
+          "h": 2048
+        },
+        {
+          "src": "https://images.squarespace-cdn.com/content/v1/53667a41e4b0e77173cb3dd1/fe222411-b60a-4340-adcc-9be38a2150ca/R0006520-2.jpg",
+          "w": 1365,
+          "h": 2048
+        }
+      ],
+      "price": "900.00",
+      "stock": "unlimited",
+      "variantId": "219981ce-8035-4fe6-b8f6-0da9c502ded3",
+      "productPath": "/garments/p/control-mexican-chore-coat-ckz47"
+    }
+  ]
+}
