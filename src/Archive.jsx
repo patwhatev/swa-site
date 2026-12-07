@@ -124,20 +124,21 @@ function Viewer({ section }) {
     return () => removeEventListener("wheel", onWheel);
   }, [phone, index, cartOpen, step]);
 
-  // touch screens at desktop width (tablets): drag to swipe
+  // touch screens at desktop width (tablets in landscape): drag to swipe.
+  // touch events, because the browser cancels pointer events once it starts panning
   useEffect(() => {
     if (phone) return;
     let sx = null, sy = 0;
-    const down = e => e.pointerType !== "mouse" && ((sx = e.clientX), (sy = e.clientY));
+    const down = e => e.touches.length === 1 && ((sx = e.touches[0].clientX), (sy = e.touches[0].clientY));
     const up = e => {
       if (sx === null) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       sx = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     };
-    addEventListener("pointerdown", down);
-    addEventListener("pointerup", up);
-    return () => (removeEventListener("pointerdown", down), removeEventListener("pointerup", up));
+    addEventListener("touchstart", down, { passive: true });
+    addEventListener("touchend", up);
+    return () => (removeEventListener("touchstart", down), removeEventListener("touchend", up));
   }, [phone, step]);
 
   const header = (
