@@ -4,6 +4,8 @@ import { useCart } from "./cart";
 import { SECTIONS, byEra, eraName, money, status } from "./data";
 import { Pic, preload } from "./img";
 import { CROSS, albumRecord, garmentRecord } from "./Records";
+import Sections from "./Sections";
+import { openInfo, useInfo } from "./Info";
 import { PHONE, useMedia } from "./useMedia";
 
 // where you were in each section, so switching back returns you there
@@ -36,6 +38,7 @@ function Viewer({ section }) {
   const [track, setTrack] = useState(null);
   const [index, setIndex] = useState(false);
   const [help, setHelp] = useState(false);
+  const infoOpen = useInfo();
   const { items, open: cartOpen, setOpen: setCart } = useCart();
   const pic = useRef(null);
 
@@ -140,11 +143,7 @@ function Viewer({ section }) {
   const header = (
     <header className="hdr">
       <Link className="name" to="/">Saint With Acne</Link>
-      <span className="secs">
-        {Object.entries(SECTIONS).map(([s, v]) => (
-          <button key={s} className={s === section ? "on" : ""} onClick={() => toSection(s)}>{v.label}</button>
-        ))}
-      </span>
+      <Sections current={section} onPick={toSection} />
       <span className="mode">
         {scanOnly && (
           <>
@@ -154,10 +153,10 @@ function Viewer({ section }) {
         )}
       </span>
       <span className="end">
-        <Link className="infolink" to="/info">Info</Link>
-        <button onClick={() => setIndex(!index)}>{index ? "Close" : "Index"}</button>
+        {!infoOpen && <button className="infolink" onClick={openInfo}>Info</button>}
+        {index && <button onClick={() => setIndex(false)}>Close</button>}
         <button className="cross" aria-label={`Selected pieces: ${items.length}`} onClick={() => setCart(true)}>
-          {CROSS}<sup>{items.length}</sup>
+          {CROSS}<span className="n">{items.length}</span>
         </button>
       </span>
     </header>
@@ -224,8 +223,8 @@ function Viewer({ section }) {
             </span>
           )}
           <span className="pn">
-            <button onClick={() => step(-1)}>Prev</button>
-            <button onClick={() => step(1)}>Next</button>
+            <button onClick={() => go(cur - 1)}>Prev</button>
+            <button onClick={() => go(cur + 1)}>Next</button>
           </span>
           <button className="mute" aria-label="Gestures" onClick={() => setHelp(true)}>?</button>
         </span>
@@ -332,7 +331,7 @@ function Index({ section, cur, onPick }) {
         ))}
       </section>
       <section className="more">
-        <h3><Link to="/info">Info</Link></h3>
+        <h3><button onClick={openInfo}>Info</button></h3>
       </section>
     </div>
   );
@@ -343,7 +342,8 @@ function Help({ onClose }) {
     <div className="help" onClick={onClose}>
       <dl>
         <h2>Gestures</h2>
-        <dt>Click either side, Prev / Next, or ← →</dt><dd>Photos of this piece first, then the next piece</dd>
+        <dt>Prev / Next</dt><dd>The previous or next piece</dd>
+        <dt>Click either side, or ← →</dt><dd>Photos of this piece first, then the next piece</dd>
         <dt>Two-finger swipe, or drag</dt><dd>The same, on trackpads and touch screens</dd>
         <dt>1 2 3 4</dt><dd>A photo of this piece</dd>
         <dt>A / M</dt><dd>Aural or Material</dd>
