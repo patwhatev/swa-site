@@ -27,7 +27,9 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .hdr .secs{position:absolute;left:0;top:calc(100% + 10px);display:flex;gap:12px}
 .sel{display:none}
 .hdr .mode{grid-column:2;display:flex;gap:14px;justify-self:center}
-.hdr .secs button,.hdr .mode button{color:var(--mute)}
+.hdr .secs button{color:var(--mute)}
+.hdr .mode .flip{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.hdr .mode .flip i{font-style:normal;display:inline-block;width:.7em;text-align:center}
 .hdr .end{grid-column:3;justify-self:end;display:flex;gap:18px;justify-content:flex-end;align-items:center}
 .cross{display:inline-flex;align-items:center;gap:3px;height:16px}
 .cross svg{width:12px;height:12px;display:block}
@@ -125,6 +127,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .hdr{top:0;padding:14px var(--m) 10px;left:0;right:0;border-bottom:0;grid-template-columns:1fr auto 1fr;column-gap:10px}
   .hdr .mode,.hdr .secs{display:none}
   .hdr .end{gap:14px}
+  .hdr .end button.infolink{margin-right:6px}
   .sel{display:block;grid-column:2;position:relative;justify-self:center}
   .sel .cur{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
   .sel .cur i{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid currentColor;transition:transform .2s}
@@ -153,8 +156,8 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .index section,.index section.wide{grid-column:1;columns:1;margin-bottom:20px}
 }
 /* info */
-.hdr .infolink{font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.hdr .infolink:hover{color:var(--red)}
+.hdr .end .infolink{margin-right:clamp(40px,12vw,200px);font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.hdr .end .infolink:hover{color:var(--ink)!important}
 .index .more{grid-column:span 3}
 .index .more h3{border-top:4px solid var(--ink);padding-top:8px}
 @media (max-width:760px){
@@ -163,6 +166,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .blurb p{margin:0 0 8px}
 .blurb p:first-child{font-weight:700}
 /* home after the first visit: a plain list in the middle */
+.mark{position:fixed;left:var(--m);top:22px;height:64px;width:auto;mix-blend-mode:multiply;pointer-events:none;animation:fadein .6s ease}
 .menu{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:10px}
 .menu a,.menu button{font-weight:800;text-transform:uppercase;letter-spacing:.03em}
 .menu a:hover,.menu button:hover{color:var(--red)}

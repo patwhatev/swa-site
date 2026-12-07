@@ -146,10 +146,10 @@ function Viewer({ section }) {
       <Sections current={section} onPick={toSection} />
       <span className="mode">
         {scanOnly && (
-          <>
-            <button className={study ? "" : "on"} onClick={() => setStudy(false)}>Scan</button>
-            <button className={study ? "on" : ""} onClick={() => setStudy(true)}>Detail</button>
-          </>
+          // one title that swaps: it names the view you'd move to, minus to strip back, plus to open up
+          <button className="flip" onClick={() => setStudy(!study)}>
+            {study ? "Scan" : "Detail"}<i aria-hidden="true">{study ? "\u2212" : "+"}</i>
+          </button>
         )}
       </span>
       <span className="end">
