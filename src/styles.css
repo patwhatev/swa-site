@@ -153,4 +153,27 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .index{grid-template-columns:1fr;padding-top:56px}
   .index section,.index section.wide{grid-column:1;columns:1;margin-bottom:20px}
 }
+/* info */
+.info{position:fixed;inset:0;overflow:auto;background:#fff}
+.info .hdr .secs a{color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.info .hdr .secs a:hover{color:var(--red)}
+.info .hdr .end span{font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.info main{padding:96px var(--m) 60px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;row-gap:28px;align-content:start}
+.info h2{grid-column:1/-1;margin:0;font-weight:900;font-size:clamp(48px,7vw,120px);line-height:.82;letter-spacing:-.04em;text-transform:uppercase}
+.info section{grid-column:span 3;border-top:4px solid var(--ink);padding-top:8px}
+.info section.about{grid-column:1/7}
+.info section.about p{font-size:15px;line-height:1.35;max-width:52ch}
+.info h3,.index .more h3{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px}
+.info p{margin:0 0 6px}
+.info section a{border-bottom:1px solid var(--ink)}
+.info section a:hover{color:var(--red);border-color:var(--red)}
+.hdr .infolink{font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.hdr .infolink:hover{color:var(--red)}
+.index .more{grid-column:span 3}
+.index .more h3{border-top:4px solid var(--ink);padding-top:8px}
+@media (max-width:760px){
+  .hdr .infolink{display:none}
+  .info main{grid-template-columns:1fr;padding-top:64px}
+  .info section,.info section.about{grid-column:1}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

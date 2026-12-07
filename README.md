@@ -11,6 +11,7 @@ The site is a coded front end. Squarespace stays behind it for product managemen
 - **Recordings:** albums come from Bandcamp. Each album lists its physical formats (cassette, LP) and has Bandcamp's slim embedded player.
 - **Entry image:** the first image on a Squarespace page with the URL slug `entry`. Without that page, `src/data/entry.json` is used (image, optional caption, and where clicking it goes).
 - **Checkout:** chosen pieces are kept on this site. Handing them to Squarespace's checkout is not connected yet.
+- **Info:** about and contact, from `src/data/info.json`.
 - **Sync:** runs before every build and keeps the last good data if Squarespace or Bandcamp can't be reached.
 
 ## Design
@@ -31,4 +32,10 @@ npm run sync       # refresh garments, albums and the entry image
 npm run build      # sync, then build into build/
 ```
 
-Hosting: Vercel (`vercel.json` serves `index.html` for every path so links like `/garments/mlvf-tee` work).
+## Hosting
+
+GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to main, daily at 09:17 UTC (to pick up Squarespace and Bandcamp changes), and on demand from the Actions tab. `public/CNAME` holds the domain. The build copies `index.html` to `404.html` so links like `/garments/mlvf-tee` load the app.
+
+## Info page
+
+Edit `src/data/info.json`: `about` is a list of paragraphs, `email` is optional, `links` are shown as Contact (the first) and Elsewhere (the rest). Empty fields are left out.

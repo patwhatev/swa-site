@@ -147,6 +147,7 @@ function Viewer({ section }) {
         <button className={study ? "on" : ""} onClick={() => setStudy(true)}>Study</button>
       </span>
       <span className="end">
+        <Link className="infolink" to="/info">Info</Link>
         <button onClick={() => setIndex(!index)}>{index ? "Close" : "Index"}</button>
         <button className="cross" aria-label={`Selected pieces: ${items.length}`} onClick={() => setCart(true)}>
           {CROSS}<sup>{items.length}</sup>
@@ -322,6 +323,9 @@ function Index({ section, cur, onPick }) {
             {ks.map(k => row("garments", k, SECTIONS.garments.list[k], label(SECTIONS.garments.list[k])))}
           </div>
         ))}
+      </section>
+      <section className="more">
+        <h3><Link to="/info">Info</Link></h3>
       </section>
     </div>
   );

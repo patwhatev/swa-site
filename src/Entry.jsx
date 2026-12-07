@@ -34,6 +34,7 @@ export default function Entry() {
         <span className="a">
           <Link to="/recordings">Recordings</Link>
           <Link to="/garments">Garments</Link>
+          <Link to="/info">Info</Link>
         </span>
         {entry.caption && <span className="b mute">{entry.caption}</span>}
       </div>
