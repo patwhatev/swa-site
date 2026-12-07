@@ -9,8 +9,8 @@ The site is a coded front end. Squarespace stays behind it for product managemen
 - **Garments:** products are managed in Squarespace. Before each build, `npm run sync` pulls the catalogue from `https://saintwithacne.squarespace.com/garments?format=json`. That is the built-in Squarespace address, which keeps working after the domain points here. Photos are served from Squarespace's image CDN.
 - **Era:** comes from product tags in Squarespace, such as `era 1 - 2025`. The index groups garments by era.
 - **Aural:** albums come from Bandcamp, including each album's description and credits (behind "About this record"). Each album lists its physical formats (cassette, LP) and has Bandcamp's slim embedded player.
-- **Home:** the entry page shows once per browser; after that the name leads to a plain list of links.
-- **Entry image:** the first image on a Squarespace page with the URL slug `entry`. Without that page, `src/data/entry.json` is used (image, optional caption, and where clicking it goes).
+- **Home:** the entry shows once per browser; after that the name leads to the list of links.
+- **Entry:** one full-bleed image with the cross over it and Enter. Entering drives through the cross and lands on the list of links. Images are set in `src/data/entry.json` (`image` and `overlay`); the first image on a Squarespace page with the URL slug `entry` replaces `image`.
 - **Checkout:** chosen pieces are kept on this site. Handing them to Squarespace's checkout is not connected yet.
 - **Info:** about and contact, from `src/data/info.json`.
 - **Sync:** runs before every build and keeps the last good data if Squarespace or Bandcamp can't be reached.

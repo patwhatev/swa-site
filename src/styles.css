@@ -68,17 +68,19 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .zone.r{right:0;width:60%}
 .study .zone{display:none}
 
-/* entry */
-.enter{position:fixed;inset:0;z-index:10;background:#fff;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:16px;padding:22px var(--m) 20px}
-.enter .top{grid-column:1/-1;padding-bottom:9px;border-bottom:2px solid var(--ink)}
-.enter .art{grid-column:7/13;grid-row:2;align-self:center;justify-self:end;display:block;max-height:74vh}
-.enter .art img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto}
-.enter h2{grid-column:1/8;grid-row:2;align-self:end;margin:0;font-weight:900;font-size:clamp(60px,9.6vw,170px);line-height:.82;letter-spacing:-.04em;text-transform:uppercase;position:relative;z-index:1}
-.enter .bot{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:subgrid;align-items:baseline;margin-top:22px}
-.enter .bot .a{grid-column:1/4;display:flex;gap:16px}
-.enter .bot .a a{border-bottom:2px solid var(--ink)}
-.enter .bot .a a:hover{color:var(--red);border-color:var(--red)}
-.enter .bot .b{grid-column:7/13}
+/* entry: approach the image, drive through the cross, land inside */
+.enter{position:fixed;inset:0;z-index:30;overflow:hidden;background:#fff}
+.enter .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:approach 18s cubic-bezier(.2,.6,.3,1) forwards;transition:transform 1.2s cubic-bezier(.7,0,.8,.2)}
+@keyframes approach{from{scale:1}to{scale:1.07}}
+.enter .x{position:absolute;left:50%;top:50%;height:min(64vh,120vw);aspect-ratio:1000/1414;transform:translate(-50%,-50%);transform-origin:50% 45%;cursor:pointer;transition:transform 1.15s cubic-bezier(.75,0,.85,.15)}
+.enter .x img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
+.enter .go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ink);padding-bottom:1px;transition:opacity .3s}
+.enter .go:hover{color:var(--red);border-color:var(--red)}
+.enter.in .x{transform:translate(-50%,-50%) scale(36)}
+.enter.in .bg{transform:scale(1.35)}
+.enter.in .go{opacity:0}
+.enter.in{animation:inside .45s ease 1s forwards}
+@keyframes inside{to{opacity:0;visibility:hidden}}
 
 /* index */
 .index{position:fixed;inset:0;z-index:8;background:#fff;padding:70px var(--m) 50px;overflow:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-content:start}
@@ -142,14 +144,6 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .slip .fld{grid-template-columns:78px 1fr;gap:8px}
   .swipe-hint{display:block;position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:4;color:var(--mute);white-space:nowrap;transition:opacity .8s;pointer-events:none}
   .swipe-hint.gone{opacity:0}
-  .enter{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;padding:14px}
-  .enter .top{border-bottom:0}
-  .enter .art{grid-column:1;grid-row:2;justify-self:stretch;align-self:center}
-  .enter .art img{width:100%;max-height:60svh;object-fit:contain}
-  .enter h2{grid-column:1;grid-row:3;font-size:19vw;margin-top:14px}
-  .enter .bot{grid-row:4;grid-template-columns:1fr}
-  .enter .bot .a{grid-column:1}
-  .enter .bot .b{display:none}
   .index{grid-template-columns:1fr;padding-top:56px}
   .index section,.index section.wide{grid-column:1;columns:1;margin-bottom:20px}
 }

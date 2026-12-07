@@ -1,43 +1,34 @@
-import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { entry } from "./data";
+import { sq, srcSet } from "./img";
 
-// the front door: one image you choose (src/data/entry.json, or the Squarespace "entry" page) and the name
-export default function Entry() {
-  const nav = useNavigate();
-  const to = entry.link || "/aural";
+// the front door: one full-bleed image, the cross over it, and Enter. Entering drives through the
+// cross (the puncture) and leaves you inside, on the list. Images: src/data/entry.json, or the
+// first image on the Squarespace "entry" page.
+export default function Entry({ onEnter }) {
+  const [going, setGoing] = useState(false);
+  const enter = () => {
+    if (going) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return onEnter();
+    setGoing(true);
+    setTimeout(onEnter, 1350);
+  };
 
   useEffect(() => {
-    const onKey = e => (e.key === "Enter" || e.key === "ArrowRight") && !e.target.closest?.("a,button") && nav(to);
+    const onKey = e => e.key === "Enter" && enter();
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [nav, to]);
+  });
 
   return (
-    <div className="enter">
-      <div className="top">
-        <span className="a">Saint With Acne</span>
-      </div>
-      <h2>
-        Saint
-        <br />
-        With
-        <br />
-        Acne
-      </h2>
-      {entry.image && (
-        <Link className="art" to={to}>
-          <img src={entry.image} alt="" />
-        </Link>
+    <div className={`enter${going ? " in" : ""}`}>
+      {entry.image && <img className="bg" src={sq(entry.image, 1500)} srcSet={srcSet(entry.image)} sizes="100vw" alt="" />}
+      {entry.overlay && (
+        <button className="x" onClick={enter} aria-label="Enter">
+          <img src={sq(entry.overlay, 1000)} alt="" />
+        </button>
       )}
-      <div className="bot">
-        <span className="a">
-          <Link to="/aural">Aural</Link>
-          <Link to="/material">Material</Link>
-          <Link to="/info">Info</Link>
-        </span>
-        {entry.caption && <span className="b mute">{entry.caption}</span>}
-      </div>
+      <button className="go" onClick={enter}>Enter</button>
     </div>
   );
 }
