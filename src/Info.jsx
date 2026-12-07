@@ -17,8 +17,8 @@ export default function Info() {
       <header className="hdr">
         <Link className="name" to="/">Saint With Acne</Link>
         <span className="secs">
-          <Link to="/recordings">Recordings</Link>
-          <Link to="/garments">Garments</Link>
+          <Link to="/aural">Aural</Link>
+          <Link to="/material">Material</Link>
         </span>
         <span className="end">
           <span className="on">Info</span>

@@ -7,7 +7,7 @@ import { CROSS, albumRecord, garmentRecord } from "./Records";
 import { PHONE, useMedia } from "./useMedia";
 
 // where you were in each section, so switching back returns you there
-const last = { recordings: "", garments: "" };
+const last = { aural: "", material: "" };
 
 export default function Archive() {
   const { section } = useParams();
@@ -16,7 +16,7 @@ export default function Archive() {
 }
 
 const record = (section, it, num, track, setTrack) =>
-  section === "garments" ? garmentRecord(it, num) : albumRecord(it, num, track, setTrack);
+  section === "material" ? garmentRecord(it, num) : albumRecord(it, num, track, setTrack);
 
 function Viewer({ section }) {
   const { slug } = useParams();
@@ -29,7 +29,9 @@ function Viewer({ section }) {
 
   const [pos, setPos] = useState({ cur, view: 0 });
   const view = pos.cur === cur ? Math.min(pos.view, it.photos.length - 1) : 0;
-  const [study, setStudyState] = useState(() => localStorage.getItem("swa-mode") === "study");
+  const [detailPref, setDetailPref] = useState(() => localStorage.getItem("swa-mode") === "detail");
+  const scanOnly = section === "material";
+  const study = !scanOnly || detailPref;
   const [zoom, setZoom] = useState(false);
   const [track, setTrack] = useState(null);
   const [index, setIndex] = useState(false);
@@ -73,8 +75,9 @@ function Viewer({ section }) {
     [view, it, cur, list, go]
   );
   const setStudy = m => {
-    setStudyState(m);
-    localStorage.setItem("swa-mode", m ? "study" : "view");
+    if (!scanOnly) return;
+    setDetailPref(m);
+    localStorage.setItem("swa-mode", m ? "detail" : "scan");
     if (!m) setZoom(false);
   };
   const toSection = s => nav(`/${s}/${last[s]}`);
@@ -90,8 +93,8 @@ function Viewer({ section }) {
       else if (k === "arrowleft") e.preventDefault(), step(-1);
       else if ((k === "s" || k === " ") && !phone) e.preventDefault(), setStudy(!study);
       else if (k === "i") setIndex(true);
-      else if (k === "r") toSection("recordings");
-      else if (k === "g") toSection("garments");
+      else if (k === "a") toSection("aural");
+      else if (k === "m") toSection("material");
       else if (k === "?") setHelp(true);
       else if (/^[1-9]$/.test(k) && +k <= it.photos.length) go(cur, +k - 1);
     };
@@ -143,8 +146,12 @@ function Viewer({ section }) {
         ))}
       </span>
       <span className="mode">
-        <button className={study ? "" : "on"} onClick={() => setStudy(false)}>View</button>
-        <button className={study ? "on" : ""} onClick={() => setStudy(true)}>Study</button>
+        {scanOnly && (
+          <>
+            <button className={study ? "" : "on"} onClick={() => setStudy(false)}>Scan</button>
+            <button className={study ? "on" : ""} onClick={() => setStudy(true)}>Detail</button>
+          </>
+        )}
       </span>
       <span className="end">
         <Link className="infolink" to="/info">Info</Link>
@@ -174,7 +181,7 @@ function Viewer({ section }) {
 
   const { left, right } = record(section, it, num(cur), track, setTrack);
   const src = it.photos[view]?.src;
-  const square = section === "recordings";
+  const square = section === "aural";
   const look = e => {
     const r = e.currentTarget.getBoundingClientRect();
     pic.current?.style.setProperty("--ox", `${((e.clientX - r.left) / r.width) * 100}%`);
@@ -312,15 +319,15 @@ function Index({ section, cur, onPick }) {
   return (
     <div className="index">
       <section>
-        <h3>Recordings</h3>
-        {SECTIONS.recordings.list.map((a, k) => row("recordings", k, a, a.year))}
+        <h3>Aural</h3>
+        {SECTIONS.aural.list.map((a, k) => row("aural", k, a, a.year))}
       </section>
       <section className="wide">
-        <h3>Garments</h3>
+        <h3>Material</h3>
         {byEra().map(([e, ks]) => (
           <div className="era" key={e || "undated"}>
             <h4>{eraName(e)}<span className="mute">{ks.length}</span></h4>
-            {ks.map(k => row("garments", k, SECTIONS.garments.list[k], label(SECTIONS.garments.list[k])))}
+            {ks.map(k => row("material", k, SECTIONS.material.list[k], label(SECTIONS.material.list[k])))}
           </div>
         ))}
       </section>
@@ -339,9 +346,9 @@ function Help({ onClose }) {
         <dt>Click either side, Prev / Next, or ← →</dt><dd>Photos of this piece first, then the next piece</dd>
         <dt>Two-finger swipe, or drag</dt><dd>The same, on trackpads and touch screens</dd>
         <dt>1 2 3 4</dt><dd>A photo of this piece</dd>
-        <dt>R / G</dt><dd>Recordings or Garments</dd>
-        <dt>S or space</dt><dd>View or Study</dd>
-        <dt>Click the object in Study</dt><dd>Examine it up close</dd>
+        <dt>A / M</dt><dd>Aural or Material</dd>
+        <dt>S or space</dt><dd>Scan or Detail (Material)</dd>
+        <dt>Click the object in Detail</dt><dd>Examine it up close</dd>
         <dt>I</dt><dd>Index</dd>
         <dt>Esc</dt><dd>Close</dd>
       </dl>

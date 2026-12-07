@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .obj.zoom img{transform:scale(2.6)}
 .fade{animation:fade .45s ease}
 @keyframes fade{from{opacity:0}}
-.side{align-self:center;width:250px;height:66vh;border-top:4px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .45s ease .1s;pointer-events:none;overflow:auto;scrollbar-width:none}
+.side{align-self:center;width:250px;height:66vh;border-top:4px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .45s ease .1s;pointer-events:none;overflow:auto;scrollbar-width:thin}
 .side.l{justify-self:end}
 .side.r{justify-self:start}
 .study .obj{height:66vh;z-index:4}
@@ -176,4 +176,11 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .info main{grid-template-columns:1fr;padding-top:64px}
   .info section,.info section.about{grid-column:1}
 }
+.about{display:flex;flex-direction:column;gap:10px}
+.blurb p{margin:0 0 8px}
+.blurb p:first-child{font-weight:700}
+/* home after the first visit: a plain list in the middle */
+.menu{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:10px}
+.menu a{font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.menu a:hover{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

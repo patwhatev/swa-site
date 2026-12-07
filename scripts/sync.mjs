@@ -133,7 +133,26 @@ async function fetchAlbum(id) {
     art: d.album_art_id,
     year: d.publish_date ? new Date(d.publish_date).getUTCFullYear() : null,
     tracks: d.tracks.map(t => ({ id: t.id, title: t.title, duration: Math.round(t.duration) })),
+    ...aboutAlbum(d.linkback),
   };
+}
+
+// the album's own page carries its description ("about") and credits; both become plain lines
+function aboutAlbum(url) {
+  if (!url) return {};
+  try {
+    const html = execFileSync("curl", ["-sL", "--fail", "-A", "Mozilla/5.0", url], { encoding: "utf8", maxBuffer: 8e6 });
+    const block = cls => {
+      const m = html.match(new RegExp(`class="tralbumData ${cls}"[^>]*>([\\s\\S]*?)</div>`));
+      if (!m) return [];
+      return decode(m[1].replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, ""))
+        .split("\n").map(s => s.trim()).filter(Boolean);
+    };
+    return { about: block("tralbum-about"), credits: block("tralbum-credits") };
+  } catch (e) {
+    console.error(`about ${url}: ${e.message}`);
+    return {};
+  }
 }
 
 async function syncAlbums() {

@@ -5,7 +5,7 @@ import { entry } from "./data";
 // the front door: one image you choose (src/data/entry.json, or the Squarespace "entry" page) and the name
 export default function Entry() {
   const nav = useNavigate();
-  const to = entry.link || "/recordings";
+  const to = entry.link || "/aural";
 
   useEffect(() => {
     const onKey = e => (e.key === "Enter" || e.key === "ArrowRight") && !e.target.closest?.("a,button") && nav(to);
@@ -32,8 +32,8 @@ export default function Entry() {
       )}
       <div className="bot">
         <span className="a">
-          <Link to="/recordings">Recordings</Link>
-          <Link to="/garments">Garments</Link>
+          <Link to="/aural">Aural</Link>
+          <Link to="/material">Material</Link>
           <Link to="/info">Info</Link>
         </span>
         {entry.caption && <span className="b mute">{entry.caption}</span>}

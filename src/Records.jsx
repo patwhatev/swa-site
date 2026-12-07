@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useCart } from "./cart";
 import { eraName, money, sentence, status, time } from "./data";
 
@@ -60,6 +61,24 @@ export function garmentRecord(g, num) {
   return { left, right };
 }
 
+function About({ a }) {
+  const [open, setOpen] = useState(false);
+  if (!a.about?.length && !a.credits?.length) return null;
+  return (
+    <div className={`about${open ? " open" : ""}`}>
+      <button className="acq" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? "Close" : "About this record"}
+      </button>
+      {open && (
+        <div className="blurb">
+          {a.about?.map((p, i) => <p key={i}>{p}</p>)}
+          {a.credits?.length > 0 && <p className="mute">{a.credits.join(". ")}.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function albumRecord(a, num, track, setTrack) {
   const left = (
     <>
@@ -69,6 +88,7 @@ export function albumRecord(a, num, track, setTrack) {
       <Fld k="Year">{a.year}</Fld>
       <Fld k="Formats">{["Digital", ...(a.formats || [])].join(", ")}</Fld>
       <Fld k="Length">{time(a.tracks.reduce((s, t) => s + t.duration, 0))}</Fld>
+      <About key={a.id} a={a} />
     </>
   );
   const right = (

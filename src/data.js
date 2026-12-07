@@ -12,8 +12,8 @@ export const albums = albumData.map(a => ({ ...a, slug: slugify(a.title), photos
 export const entry = entryData;
 
 export const SECTIONS = {
-  recordings: { label: "Recordings", list: albums, num: k => `R${String(k + 1).padStart(2, "0")}` },
-  garments: { label: "Garments", list: garments, num: k => String(k + 1).padStart(3, "0") },
+  aural: { label: "Aural", list: albums, num: k => `R${String(k + 1).padStart(2, "0")}` },
+  material: { label: "Material", list: garments, num: k => String(k + 1).padStart(3, "0") },
 };
 
 // stock and prices are still being sorted in Squarespace; this only reads what's there
