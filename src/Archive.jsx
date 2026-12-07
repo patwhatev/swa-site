@@ -31,7 +31,7 @@ function Viewer({ section }) {
 
   const [pos, setPos] = useState({ cur, view: 0 });
   const view = pos.cur === cur ? Math.min(pos.view, it.photos.length - 1) : 0;
-  const [detailPref, setDetailPref] = useState(() => localStorage.getItem("swa-mode") === "detail");
+  const [detailPref, setDetailPref] = useState(() => localStorage.getItem("swa-mode") !== "scan"); // Detail unless someone chose Scan
   const scanOnly = section === "material";
   const study = !scanOnly || detailPref;
   const [zoom, setZoom] = useState(false);
