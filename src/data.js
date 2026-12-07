@@ -8,6 +8,13 @@ const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").
 export const albumArt = (id, size = 10) => (id ? `https://f4.bcbits.com/img/a${id}_${size}.jpg` : null);
 
 export const garments = garmentData.garments;
+
+// checkout happens on the Squarespace store, on each piece's own product page
+export const STORE = new URL(garmentData.source).origin;
+export const productUrl = id => {
+  const g = garments.find(x => x.id === id);
+  return g?.productPath ? STORE + g.productPath : null;
+};
 export const albums = albumData.map(a => ({ ...a, slug: slugify(a.title), photos: [{ src: albumArt(a.art), w: 1, h: 1 }] }));
 export const entry = entryData;
 

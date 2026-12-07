@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "./cart";
 import { SECTIONS, byEra, eraName, money, status } from "./data";
-import { Pic, preload } from "./img";
+import { Pic, preload, slow } from "./img";
 import { CROSS, albumRecord, garmentRecord } from "./Records";
 import Sections from "./Sections";
 import { openInfo, useInfo } from "./Info";
@@ -204,7 +204,7 @@ function Viewer({ section }) {
           }}
           onMouseMove={e => zoom && look(e)}
         >
-          {src && <Pic key={src} className="fade" src={src} alt={`${it.title}, ${view + 1} of ${it.photos.length}`} sizes="(min-width: 761px) 40vw, 100vw" />}
+          {src && <Pic key={src} className="fade" priority src={src} alt={`${it.title}, ${view + 1} of ${it.photos.length}`} sizes="(min-width: 761px) 40vw, 100vw" />}
         </div>
         <div className="side r">{right}</div>
       </div>
@@ -245,6 +245,18 @@ function Feed({ section, cur, track, setTrack, onCur }) {
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(() => !sessionStorage.getItem("swa-hint"));
 
+  // load what's on screen first. The next photo of this piece and the first photo of the pieces
+  // either side come next, but not on slow connections. Once loaded, a photo stays loaded.
+  const got = useRef(new Set());
+  const fast = !slow();
+  const want = (i, pi) => {
+    const d = i - k, id = `${i}:${pi}`;
+    if (got.current.has(id)) return true;
+    const yes = d === 0 ? pi <= j + (fast ? 1 : 0) : fast && Math.abs(d) === 1 && pi === 0;
+    if (yes) got.current.add(id);
+    return yes;
+  };
+
   useLayoutEffect(() => {
     feed.current.scrollTop = cur * feed.current.clientHeight;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -282,8 +294,8 @@ function Feed({ section, cur, track, setTrack, onCur }) {
                 if (i === k) setJ(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth));
               }}
             >
-              {x.photos.map(p => (
-                <Pic key={p.src} src={p.src} alt={x.title} sizes="100vw" loading={Math.abs(i - cur) < 2 ? undefined : "lazy"} />
+              {x.photos.map((p, pi) => (
+                <Pic key={p.src} src={p.src} alt={x.title} sizes="100vw" priority={i === k && pi === j} idle={!want(i, pi)} hint={Math.abs(i - k) <= 1} />
               ))}
             </div>
           </section>
@@ -298,9 +310,11 @@ function Feed({ section, cur, track, setTrack, onCur }) {
           {it.photos.map((_, i) => <span key={i} className={i === j ? "on" : ""}>{i + 1}</span>)}
         </div>
       )}
+      {/* a touch anywhere outside the open slip folds it away */}
+      {open && <div className="slipback" onPointerDown={() => setOpen(false)} />}
       <div className={`slip${open ? " open" : ""}`}>{left}{right}</div>
       <button className={`tri${open ? " open" : ""}`} aria-label={open ? "Close details" : "Details"} onClick={() => setOpen(!open)}>
-        <b>+</b>
+        <b>{open ? "\u2212" : "+"}</b>
       </button>
       <div className={`swipe-hint${hint ? "" : " gone"}`}>Scroll for the next piece · swipe for more photos</div>
     </>

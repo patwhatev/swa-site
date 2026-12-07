@@ -68,18 +68,17 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .zone.r{right:0;width:60%}
 .study .zone{display:none}
 
-/* entry: approach the image, drive through the cross, land inside */
-.enter{position:fixed;inset:0;z-index:30;overflow:hidden;background:#fff}
-.enter .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:approach 18s cubic-bezier(.2,.6,.3,1) forwards;transition:transform 1.2s cubic-bezier(.7,0,.8,.2)}
-@keyframes approach{from{scale:1}to{scale:1.07}}
-.enter .x{position:absolute;left:50%;top:50%;height:min(64vh,120vw);aspect-ratio:1000/1414;transform:translate(-50%,-50%);transform-origin:50% 45%;cursor:pointer;transition:transform 1.15s cubic-bezier(.75,0,.85,.15)}
+/* entry: the image and the cross, still. Enter softens them away and leaves you on the list.
+   while the full image loads, a tiny copy is stretched underneath (blurred by the scaling) */
+.enter{position:fixed;inset:0;z-index:30;overflow:hidden;background-color:#fff;transition:opacity .5s ease .4s}
+.enter .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.enter.ready .bg{opacity:1}
+.enter .x{position:absolute;left:50%;top:50%;height:min(64vh,120vw);aspect-ratio:1000/1414;transform:translate(-50%,-50%);cursor:pointer;transition:opacity .5s ease,filter .5s ease}
 .enter .x img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
 .enter .go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ink);padding-bottom:1px;transition:opacity .3s}
-.enter.in .x{transform:translate(-50%,-50%) scale(36)}
-.enter.in .bg{transform:scale(1.35)}
+.enter.in .x{opacity:0;filter:blur(4px)}
 .enter.in .go{opacity:0}
-.enter.in{animation:inside .45s ease 1s forwards}
-@keyframes inside{to{opacity:0;visibility:hidden}}
+.enter.in{opacity:0;pointer-events:none}
 
 /* index */
 .index{position:fixed;inset:0;z-index:8;background:#fff;padding:88px var(--m) 50px;overflow:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-content:start}
@@ -113,6 +112,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .sum{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:9px}
 .drawer .go{background:var(--ink);color:#fff;padding:11px;text-align:center}
 .drawer .go:disabled{opacity:.3;cursor:default}
+.line .step{display:inline-block;margin-top:2px;border-bottom:1px solid var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .handoff{margin:0;border-left:2px solid var(--red);padding-left:10px}
 
 /* phone */
@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
   .fdots span{color:var(--mute)}
   .tri{display:block;position:fixed;right:0;bottom:0;width:42px;height:42px;background:var(--ink);clip-path:polygon(100% 0,100% 100%,0 100%);z-index:7}
   .tri b{position:absolute;right:6px;bottom:4px;color:#fff;font-weight:400;font-size:15px;line-height:1;transition:transform .25s}
-  .tri.open b{transform:rotate(45deg)}
+  .slipback{position:fixed;inset:0;z-index:5}
   .slip{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:2px solid var(--ink);padding:12px 54px calc(14px + env(safe-area-inset-bottom)) 14px;max-height:68%;overflow:auto;flex-direction:column;gap:10px;transform:translateY(102%);transition:transform .28s}
   .slip.open{transform:none}
   .slip h1{font-size:22px;font-weight:800;line-height:.92;margin:0;letter-spacing:-.02em;text-transform:uppercase}
